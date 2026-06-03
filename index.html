@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scale Quest Programme</title>
+    <style>
+        :root {
+            --theme-1: #0F96D2; 
+            --theme-2: #0C648A; 
+            --theme-3: #FAF4F0; 
+            --theme-4: #FFFFFF; 
+            --theme-5: #94E864; 
+            --text-dark: #222222;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--theme-4);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--theme-4);
+            border-bottom: 1px solid rgba(15, 150, 210, 0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--theme-2);
+            text-transform: uppercase;
+        }
+        .logo-area span { color: var(--theme-1); }
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; gap: 25px; }
+        .nav-links a {
+            color: var(--theme-2);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--theme-1); }
+        
+        .lang-switch {
+            background-color: var(--theme-2);
+            color: var(--theme-4);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+        .lang-switch:hover { background-color: var(--theme-1); }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--theme-3);
+            padding: 100px 5% 80px 5%;
+            text-align: center;
+        }
+        .hero-badge {
+            background-color: var(--theme-4);
+            color: var(--theme-2);
+            border: 1px solid var(--theme-1);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 300; 
+            color: var(--theme-2);
+            margin: 0 0 25px 0;
+            line-height: 1.3;
+        }
+        .hero h1 strong { font-weight: 600; color: var(--theme-1); }
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            color: #555555;
+        }
+        .btn-primary { 
+            background-color: var(--theme-1); 
+            color: var(--theme-4); 
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            box-shadow: 0 4px 12px rgba(15, 150, 210, 0.2);
+        }
+        .btn-primary:hover { 
+            background-color: var(--theme-2);
+            transform: translateY(-2px);
+        }
+
+        /* Section General */
+        .section { padding: 80px 5%; }
+        .section-bg { background-color: var(--theme-3); }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--theme-2);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--theme-5);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Core Pillars - Grid 4 cột */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .pillar-card {
+            background-color: var(--theme-4);
+            padding: 35px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(12, 100, 138, 0.03);
+            text-align: center;
+            transition: 0.3s;
+            border-top: 4px solid var(--theme-1);
+        }
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(12, 100, 138, 0.1);
+            border-top-color: var(--theme-5);
+        }
+        .pillar-icon { font-size: 36px; margin-bottom: 15px; }
+        .pillar-card h3 { font-size: 18px; margin-bottom: 12px; color: var(--theme-2); }
+        .pillar-card p { font-size: 14px; color: #666666; text-align: justify; margin: 0; }
+
+        /* Team Structure với Ảnh Hình Chữ Nhật mượt mà */
+        .team-grid {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .team-card {
+            flex: 1;
+            background-color: var(--theme-4);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            overflow: hidden;
+            border: 1px solid rgba(15, 150, 210, 0.08);
+            transition: 0.3s;
+        }
+        .team-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(12, 100, 138, 0.06); }
+        .team-img-wrapper {
+            width: 100%;
+            height: 200px;
+            background-color: #e2f0f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--theme-2);
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 2px solid var(--theme-3);
+        }
+        .team-info { padding: 25px 20px; text-align: center; }
+        .team-info h3 { margin: 0 0 5px 0; color: var(--theme-2); font-size: 20px; }
+        .team-role { color: var(--theme-1); font-weight: 700; font-size: 13px; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 0.5px; }
+        .team-info p { font-size: 14px; color: #666666; text-align: justify; margin: 0; }
+
+        /* Application Timeline Section mới */
+        .app-timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .app-step {
+            background-color: var(--theme-4);
+            padding: 30px 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(15, 150, 210, 0.1);
+            position: relative;
+            text-align: center;
+        }
+        .step-num {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--theme-5);
+            color: var(--theme-2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .step-date { color: var(--theme-1); font-weight: 700; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; }
+        .app-step h4 { margin: 0 0 10px 0; color: var(--theme-2); font-size: 16px; }
+        .app-step p { margin: 0; font-size: 13px; color: #666666; }
+
+        /* Timeline Hành trình Gốc */
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; padding: 20px 0; }
+        .timeline::after {
+            content: ''; position: absolute; width: 4px; background-color: var(--theme-1);
+            top: 0; bottom: 0; left: 50%; margin-left: -2px;
+        }
+        .tl-container { padding: 10px 40px; position: relative; background-color: inherit; width: 50%; box-sizing: border-box; }
+        .tl-container::after {
+            content: ''; position: absolute; width: 18px; height: 18px; right: -11px;
+            background-color: var(--theme-4); border: 4px solid var(--theme-5); top: 15px; border-radius: 50%; z-index: 1;
+        }
+        .left { left: 0; } .right { left: 50%; } .right::after { left: -11px; }
+        .tl-content {
+            padding: 25px 30px; background-color: var(--theme-4); position: relative;
+            border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); border: 1px solid rgba(15, 150, 210, 0.05);
+        }
+        .tl-date { color: var(--theme-1); font-weight: bold; font-size: 14px; text-transform: uppercase; }
+        .tl-content h3 { margin: 5px 0 15px 0; color: var(--theme-2); font-size: 18px; }
+        .tl-content ul { margin: 0; padding-left: 20px; font-size: 14px; color: #555555; }
+        .tl-content li { margin-bottom: 8px; }
+
+        /* Advisors & Mentor Logos */
+        .advisor-grid {
+            display: flex; justify-content: center; gap: 40px; max-width: 1000px; margin: 0 auto 60px auto;
+        }
+        .advisor-card {
+            text-align: center; background: var(--theme-4); padding: 30px; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02); width: 260px; border-bottom: 4px solid var(--theme-1);
+        }
+        .advisor-img {
+            width: 110px; height: 110px; background-color: var(--theme-3); border-radius: 50%;
+            margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: var(--theme-2); border: 1px dashed var(--theme-1);
+        }
+        .advisor-card h4 { margin: 0 0 8px 0; font-size: 18px; color: var(--theme-2); }
+        .advisor-card p { margin: 0; font-size: 13px; color: #666666; line-height: 1.4; }
+
+        /* Mentor Network Sub-section */
+        .mentor-network-title {
+            text-align: center; color: var(--theme-2); font-size: 18px; font-weight: 700;
+            text-transform: uppercase; margin-bottom: 30px; letter-spacing: 0.5px;
+        }
+        .mentor-logo-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .mentor-logo-item {
+            background-color: var(--theme-4);
+            border: 1px dashed rgba(15, 150, 210, 0.2);
+            height: 50px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #999999;
+            font-weight: 600;
+        }
+
+        /* Register Form */
+        .footer-form { background-color: var(--theme-2); color: var(--theme-4); text-align: center; padding: 70px 5%; }
+        .footer-form h2 { font-size: 32px; font-weight: 300; margin-bottom: 15px; }
+        .footer-form h2 strong { font-weight: 600; color: var(--theme-5); }
+        .footer-form p { opacity: 0.85; max-width: 600px; margin: 0 auto 35px auto; font-size: 16px; }
+        .form-container {
+            max-width: 500px; margin: 0 auto; background: rgba(255, 255, 255, 0.06);
+            padding: 35px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group input {
+            width: 100%; padding: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.9); color: #222222; box-sizing: border-box; font-size: 15px;
+        }
+        .btn-submit {
+            background-color: var(--theme-1); color: var(--theme-4); border: none; width: 100%;
+            padding: 15px; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background-color: var(--theme-5); color: var(--theme-2); }
+
+        /* Ecosystem Partners Footer */
+        .ecosystem-footer { background-color: var(--theme-4); padding: 50px 5% 30px 5%; border-top: 1px solid rgba(15, 150, 210, 0.1); }
+        .ecosystem-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; gap: 50px; }
+        .eco-block { flex: 1; }
+        .eco-block h5 {
+            color: var(--theme-2); font-size: 14px; text-transform: uppercase; margin: 0 0 20px 0;
+            letter-spacing: 0.5px; border-left: 3px solid var(--theme-1); padding-left: 10px;
+        }
+        .logo-flex { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .eco-logo { height: 55px; object-fit: contain; }
+        .footer-bottom { background-color: var(--theme-3); color: #666666; padding: 25px 5%; text-align: center; font-size: 13px; border-top: 1px solid rgba(15, 150, 210, 0.05); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .mentor-logo-grid { grid-template-columns: repeat(5, 1fr); }
+            .pillars-grid, .app-timeline-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            .nav-right, .nav-links { display: none; }
+            .pillars-grid, .team-grid, .advisor-grid, .ecosystem-container, .app-timeline-grid { grid-template-columns: 1fr; flex-direction: column; gap: 30px; }
+            .timeline::after { left: 31px; }
+            .tl-container { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .tl-container::after { left: 21px; }
+            .right { left: 0; }
+            .mentor-logo-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo-area">Scale<span>Quest</span></div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#about" id="menu-about">Về Chương Trình</a></li>
+                <li><a href="#team" id="menu-team">Mô Hình Đội Nhóm</a></li>
+                <li><a href="#app-timeline" id="menu-app">Hạn Nộp Hồ Sơ</a></li>
+                <li><a href="#timeline" id="menu-timeline">Lộ Trình</a></li>
+                <li><a href="#advisors" id="menu-advisors">Ban Cố Vấn</a></li>
+            </ul>
+            <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">VN | EN</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge" id="hero-badge">CHƯƠNG TRÌNH TĂNG TỐC DEEPTECH VÀ COMMERCIAL 2026</div>
+        <h1 id="hero-title">Biến công nghệ sáng tạo thành<br><strong>sản phẩm thương mại khả thi</strong></h1>
+        <p id="hero-desc">Thu hẹp khoảng cách từ phòng thí nghiệm đột phá đến thực tế thị trường. Chúng tôi đồng hành cùng các nhà khoa học và kỹ sư Việt Nam xây dựng mô hình doanh nghiệp có doanh thu bền vững.</p>
+        <div class="hero-btns">
+            <a href="#register" class="btn-primary" id="hero-cta">Đăng Ký Tham Gia Ngay</a>
+        </div>
+    </header>
+
+    <!-- Core Pillars (Đã nâng cấp lên 4 mục có Coworking Space) -->
+    <section class="section" id="about">
+        <h2 class="section-title" id="title-pillars">Tại sao chọn Scale Quest?</h2>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon">🧠</div>
+                <h3 id="p1-title">Trao Quyền Cho Nhà Đổi Mới</h3>
+                <p id="p1-desc">Cung cấp cho các nhà khoa học, giáo sư và kỹ sư nghiên cứu những công cụ, tư duy Lean Startup đột phá để chủ động làm chủ và chuyển đổi công nghệ thành sản phẩm khả thi.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">📈</div>
+                <h3><span id="p2-title">Định Hướng Thị Trường</span></h3>
+                <p id="p2-desc">Tập trung tối đa vào khoa học ứng dụng nhằm giải quyết trực tiếp các bài toán khó và nút thắt của ngành công nghiệp. Dịch chuyển mạnh mẽ từ thuần nghiên cứu sang tạo dòng tiền.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">🤝</div>
+                <h3 id="p3-title">Hợp Tác Trực Tiếp SME</h3>
+                <p id="p3-desc">Tạo cầu nối thực chiến, tạo điều kiện hợp tác sâu rộng giữa nhóm nghiên cứu và các SME doanh nghiệp trên thị trường để tích hợp công nghệ trơn tru vào vận hành sản xuất.</p>
+            </div>
+            <!-- Mục mới thêm: Không gian làm việc Coworking Space -->
+            <div class="pillar-card">
+                <div class="pillar-icon">🏢</div>
+                <h3 id="p4-title">Đặc Quyền Coworking Space</h3>
+                <p id="p4-desc">Miễn phí không gian làm việc chung hiện đại, đầy đủ tiện ích kết nối cao trong suốt thời gian tăng tốc. Nơi lý tưởng để các đội nhóm ngồi lại làm việc và gặp gỡ quỹ đầu tư.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Structure (Thay thế vòng tròn bằng khung ảnh trực quan chuyên nghiệp) -->
+    <section class="section section-bg" id="team">
+        <h2 class="section-title" id="title-team">Mô Hình Đội Nhóm Kiềng Ba Chân</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img-wrapper">IMAGE: PRINCIPAL INVESTIGATOR</div>
+                <div class="team-info">
+                    <h3 id="t1-title">Chủ Nhiệm Đề Tài</h3>
+                    <div class="team-role">Principal Investigator (PI)</div>
+                    <p id="t1-desc">Các Nhà khoa học hoặc Giáo sư người Việt Nam dẫn dắt công nghệ cốt lõi. Chịu trách nhiệm cao nhất về tính toàn vẹn kỹ thuật và chiều sâu nghiên cứu.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img-wrapper">IMAGE: BUSINESS LEAD</div>
+                <div class="team-info">
+                    <h3 id="t2-title">Trưởng Nhóm Kinh Doanh</h3>
+                    <div class="team-role">Business Lead (BL / EL)</div>
+                    <p id="t2-desc">Các học viên cao học, Thạc sĩ MBAs hoặc doanh nhân trẻ địa phương có tư duy kinh doanh nhạy bén. Đóng vai trò kiểm chứng thị trường và lập mô hình kinh doanh.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img-wrapper">IMAGE: INDUSTRY MENTOR</div>
+                <div class="team-info">
+                    <h3 id="t3-title">Cố Vấn Chuyên Ngành</h3>
+                    <div class="team-role">Industry Mentor (IM)</div>
+                    <p id="t3-desc">Lãnh đạo cấp cao của tập đoàn công nghệ hoặc nhà sáng lập startup dày dặn kinh nghiệm tại Việt Nam. Cung cấp định hướng chiến lược và mở khóa mạng lưới quan hệ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mục lớn mới: Application Timeline -->
+    <section class="section" id="app-timeline">
+        <h2 class="section-title" id="title-app-tl">Tiến Trình Tuyển Chọn Đăng Ký</h2>
+        <div class="app-timeline-grid">
+            <div class="app-step">
+                <div class="step-num">1</div>
+                <div class="step-date" id="s1-date">Hạn chót: 28/02/2026</div>
+                <h4 id="s1-title">Mở Cổng Nhận Hồ Sơ</h4>
+                <p id="s1-desc">Các dự án nộp bản mô tả công nghệ TRL 4+ và thông tin thành viên qua cổng trực tuyến.</p>
+            </div>
+            <div class="app-step">
+                <div class="step-num">2</div>
+                <div class="step-date" id="s2-date">Tháng 03/2026</div>
+                <h4 id="s2-title">Sàng Lọc & Đánh Giá</h4>
+                <p id="s2-desc">Hội đồng chuyên gia đánh giá tiềm năng thương mại hóa và lọc ra danh sách phỏng vấn ngắn.</p>
+            </div>
+            <div class="app-step">
+                <div class="step-num">3</div>
+                <div class="step-date" id="s3-date">Giữa Tháng 03/2026</div>
+                <h4 id="s3-title">Phỏng Vấn & Speed-Matching</h4>
+                <p id="s3-desc">Tổ chức ngày hội kết nối ghép cặp giữa nhà khoa học (PI) và nhân sự kinh doanh (BL).</p>
+            </div>
+            <div class="app-step">
+                <div class="step-num">4</div>
+                <div class="step-date" id="s4-date">Cuối Tháng 03/2026</div>
+                <h4 id="s4-title">Công Bố Cohort</h4>
+                <p id="s4-desc">Chính thức công bố danh sách 8 - 12 đội hình xuất sắc nhất bước vào chương trình tăng tốc.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Lộ Trình Triển Khai Gốc -->
+    <section class="section section-bg" id="timeline">
+        <h2 class="section-title" id="title-timeline">Lộ Trình 4 Giai Đoạn Ra Thị Trường</h2>
+        <div class="timeline">
+            <div class="tl-container left">
+                <div class="tl-content">
+                    <div class="tl-date" id="g1-date">Giai đoạn 1: Tháng 1 - 2</div>
+                    <h3 id="g1-title">Chuẩn Bị & Tìm Kiếm</h3>
+                    <ul id="g1-list">
+                        <li>Thành lập Ban tổ chức kết hợp cùng văn phòng TTO trường đại học.</li>
+                        <li>Soạn thảo khung Pháp lý & Biên bản ghi nhớ (MOU) phân chia vốn cổ phần sớm.</li>
+                        <li>Tìm kiếm nguồn công nghệ phòng thí nghiệm đạt chuẩn TRL 4+.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tl-container right">
+                <div class="tl-content">
+                    <div class="tl-date" id="g2-date">Giai đoạn 2: Tháng 3</div>
+                    <h3 id="g2-title">Tuyển Chọn & Ghép Đội</h3>
+                    <ul id="g2-list">
+                        <li>Sàng lọc và đánh giá chọn ra top 30-40 dự án công nghệ tiềm năng nhất.</li>
+                        <li>Ngày hội kết nối (Speed-matching) và Thử thách thực chiến chớp nhoáng 48 giờ.</li>
+                        <li>Chốt danh sách chính thức 8-12 đội hình xuất sắc nhất vào huấn luyện.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tl-container left">
+                <div class="tl-content">
+                    <div class="tl-date" id="g3-date">Giai đoạn 3: Tháng 4 - 5</div>
+                    <h3><span id="g3-title">Tập Huấn Tăng Tốc</span> Scale Quest</h3>
+                    <ul id="g3-list">
+                        <li>3 ngày khởi động kỹ năng phỏng vấn khách hàng thực tế (Lean Startup).</li>
+                        <li>6 tuần hội thảo trực tuyến và giờ tư vấn chỉnh sửa mô hình kinh doanh (BMC).</li>
+                        <li>Hội thảo tổng kết đúc kết dữ liệu và ra quyết định sống còn: GO hoặc NO-GO.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tl-container right">
+                <div class="tl-content">
+                    <div class="tl-date" id="g4-date">Giai đoạn 4: Tháng 6</div>
+                    <h3><span id="g4-title">Gọi Vốn & Demo Day</span></h3>
+                    <ul id="g4-list">
+                        <li>Thương lượng đàm phán cấp phép độc quyền IP với TTO để tách doanh nghiệp (Spin-off).</li>
+                        <li>3 tuần tập thuyết trình chuyên sâu về dung lượng thị trường (TAM) và lộ trình hoàn vốn.</li>
+                        <li>Tỏa sáng gọi vốn trước các VC/Thiên thần tại ngày hội TECHFEST Việt Nam.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advisors & Thêm 20 Logo Mentors bên dưới -->
+    <section class="section" id="advisors">
+        <h2 class="section-title" id="title-advisors">Hội Đồng Cố Vấn Chiến Lược</h2>
+        <div class="advisor-grid">
+            <div class="advisor-card">
+                <div class="advisor-img">PHOTO</div>
+                <h4>Mr. Phạm Hồng Quất</h4>
+                <p id="adv-1">Cục trưởng Cục Phát triển thị trường và doanh nghiệp KH&CN</p>
+            </div>
+            <div class="advisor-card">
+                <div class="advisor-img">PHOTO</div>
+                <h4>Mr. James Tan</h4>
+                <p id="adv-2">Chủ tịch Mạng lưới Nhà đầu tư Thiên thần Đông Nam Á</p>
+            </div>
+            <div class="advisor-card">
+                <div class="advisor-img">PHOTO</div>
+                <h4>Mdm. Vũ Kim Hạnh</h4>
+                <p id="adv-3">Phó Chủ tịch Câu lạc bộ Doanh nghiệp Dẫn đầu Việt Nam</p>
+            </div>
+        </div>
+
+        <!-- Vùng thêm 20 logo mentor nhỏ bên dưới -->
+        <div class="mentor-network-title" id="title-mentors">Cùng mạng lưới 20+ Cố vấn thực chiến từ doanh nghiệp</div>
+        <div class="mentor-logo-grid">
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+            <div class="mentor-logo-item">MENTOR LOGO</div><div class="mentor-logo-item">MENTOR LOGO</div>
+        </div>
+    </section>
+
+    <!-- Register Form -->
+    <section class="section footer-form" id="register">
+        <h2 id="form-title">Sẵn sàng bứt phá từ <strong>phòng Lab ra thị trường?</strong></h2>
+        <p id="form-desc">Để lại thông tin dự án của bạn, ban tổ chức Scale Quest sẽ liên hệ trực tiếp để tư vấn hồ sơ và hỗ trợ kết nối ghép đội nhóm hoàn chỉnh.</p>
+        <div class="form-container">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert(currentLang === 'vi' ? 'Cảm ơn bạn đã đăng ký!' : 'Thank you for your registration!');">
+                <div class="form-group"><input type="text" id="ph-name" placeholder="Họ và tên của bạn *" required></div>
+                <div class="form-group"><input type="email" id="ph-email" placeholder="Địa chỉ Email *" required></div>
+                <div class="form-group"><input type="text" id="ph-project" placeholder="Tên công nghệ / Dự án nghiên cứu *" required></div>
+                <button type="submit" class="btn-submit" id="form-btn">GỬI THÔNG TIN ĐĂNG KÝ</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Đơn vị chỉ đạo và thực hiện kèm các Logo chính xác -->
+    <section class="ecosystem-footer">
+        <div class="ecosystem-container">
+            <div class="eco-block">
+                <h5 id="lbl-direct">Đơn vị chỉ đạo</h5>
+                <div class="logo-flex">
+                    <!-- Ảnh tham chiếu trực tiếp: NACENTECH_Main-Logo-G.png -->
+                    <img src="NACENTECH_Main-Logo-G.png" alt="NACENTECH Logo" class="eco-logo">
+                </div>
+            </div>
+            <div class="eco-block">
+                <h5 id="lbl-execute">Đơn vị thực hiện</h5>
+                <div class="logo-flex">
+                    <span style="font-weight: bold; font-size: 24px; color: #0C648A; margin-right: 15px;">NSSC</span>
+                    <!-- Ảnh tham chiếu trực tiếp: Quest Ventures logo - Square 2000x2000 Transparent.png -->
+                    <img src="Quest Ventures logo - Square 2000x2000 Transparent.png" alt="Quest Ventures Logo" class="eco-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Bottom -->
+    <footer class="footer-bottom">
+        <p id="foot-copy">© 2026 Scale Quest Programme | Bảo Mật Thương Mại (Commercial-in-Confidence)</p>
+        <p><span id="foot-contact">Mọi thắc mắc hoặc thông tin hợp tác xin vui lòng gửi về:</span> <strong>vietnam@questventures.com</strong></p>
+    </footer>
+
+    <!-- Script Chuyển Ngôn Ngữ mở rộng nội dung mới -->
+    <script>
+        let currentLang = 'vi';
+        
+        const langData = {
+            vi: {
+                menuAbout: "Về Chương Trình", menuTeam: "Mô Hình Đội Nhóm", menuApp: "Hạn Nộp Hồ Sơ", menuTimeline: "Lộ Trình", menuAdvisors: "Ban Cố Vấn",
+                heroBadge: "CHƯƠNG TRÌNH TĂNG TỐC DEEPTECH VÀ COMMERCIAL 2026",
+                heroTitle: "Biến công nghệ sáng tạo thành<br><strong>sản phẩm thương mại khả thi</strong>",
+                heroDesc: "Thu hẹp khoảng cách từ phòng thí nghiệm đột phá đến thực tế thị trường. Chúng tôi đồng hành cùng các nhà khoa học và kỹ sư Việt Nam xây dựng mô hình doanh nghiệp có doanh thu bền vững.",
+                heroCta: "Đăng Ký Tham Gia Ngay",
+                titlePillars: "Tại sao chọn Scale Quest?",
+                p1Title: "Trao Quyền Cho Nhà Đổi Mới",
+                p1Desc: "Cung cấp cho các nhà khoa học, giáo sư và kỹ sư nghiên cứu những công cụ, tư duy Lean Startup đột phá để chủ động làm chủ và chuyển đổi công nghệ thành sản phẩm khả thi.",
+                p2Title: "Định Hướng Thị Trường",
+                p2Desc: "Tập trung tối đa vào khoa học ứng dụng nhằm giải quyết trực tiếp các bài toán khó và nút thắt của ngành công nghiệp. Dịch chuyển mạnh mẽ từ thuần nghiên cứu sang tạo dòng tiền.",
+                p3Title: "Hợp Tác Trực Tiếp SME",
+                p3Desc: "Tạo cầu nối thực chiến, tạo điều kiện hợp tác sâu rộng giữa nhóm nghiên cứu và các SME doanh nghiệp trên thị trường để tích hợp công nghệ trơn tru vào vận hành sản xuất.",
+                p4Title: "Đặc Quyền Coworking Space",
+                p4Desc: "Miễn phí không gian làm việc chung hiện đại, đầy đủ tiện ích kết nối cao trong suốt thời gian tăng tốc. Nơi lý tưởng để các đội nhóm ngồi lại làm việc và gặp gỡ quỹ đầu tư.",
+                titleTeam: "Mô Hình Đội Nhóm Kiềng Ba Chân",
+                t1Title: "Chủ Nhiệm Đề Tài", t1Desc: "Các Nhà khoa học hoặc Giáo sư người Việt Nam dẫn dắt công nghệ cốt lõi. Chịu trách nhiệm cao nhất về tính toàn vẹn kỹ thuật và chiều sâu nghiên cứu.",
+                t2Title: "Trưởng Nhóm Kinh Doanh", t2Desc: "Các học viên cao học, Thạc sĩ MBAs hoặc doanh nhân trẻ địa phương có tư duy kinh doanh nhạy bén. Đóng vai trò kiểm chứng thị trường và lập mô hình kinh doanh.",
+                t3Title: "Cố Vấn Chuyên Ngành", t3Desc: "Lãnh đạo cấp cao của tập đoàn công nghệ hoặc nhà sáng lập startup dày dặn kinh nghiệm tại Việt Nam. Cung cấp định hướng chiến lược và mở khóa mạng lưới quan hệ.",
+                titleAppTl: "Tiến Trình Tuyển Chọn Đăng Ký",
+                s1Date: "Hạn chót: 28/02/2026", s1Title: "Mở Cổng Nhận Hồ Sơ", s1Desc: "Các dự án nộp bản mô tả công nghệ TRL 4+ và thông tin thành viên qua cổng trực tuyến.",
+                s2Date: "Tháng 03/2026", s2Title: "Sàng Lọc & Đánh Giá", s2Desc: "Hội đồng chuyên gia đánh giá tiềm năng thương mại hóa và lọc ra danh sách phỏng vấn ngắn.",
+                s3Date: "Giữa Tháng 03/2026", s3Title: "Phỏng Vấn & Speed-Matching", s3Desc: "Tổ chức ngày hội kết nối ghép cặp giữa nhà khoa học (PI) và nhân sự kinh doanh (BL).",
+                s4Date: "Cuối Tháng 03/2026", s4Title: "Công Bố Cohort", s4Desc: "Chính thức công bố danh sách 8 - 12 đội hình xuất sắc nhất bước vào chương trình tăng tốc.",
+                titleTimeline: "Lộ Trình 4 Giai Đoạn Ra Thị Trường",
+                g1Date: "Giai đoạn 1: Tháng 1 - 2", g1Title: "Chuẩn Bị & Tìm Kiếm", g1List: "<li>Thành lập Ban tổ chức kết hợp cùng văn phòng TTO trường đại học.</li><li>Soạn thảo khung Pháp lý & Biên bản ghi nhớ (MOU) phân chia vốn cổ phần sớm.</li><li>Tìm kiếm nguồn công nghệ phòng thí nghiệm đạt chuẩn TRL 4+.</li>",
+                g2Date: "Giai đoạn 2: Tháng 3", g2Title: "Tuyển Chọn & Ghép Đội", g2List: "<li>Sàng lọc và đánh giá chọn ra top 30-40 dự án công nghệ tiềm năng nhất.</li><li>Ngày hội kết nối (Speed-matching) và Thử thách thực chiến chớp nhoáng 48 giờ.</li><li>Chốt danh sách chính thức 8-12 đội hình xuất sắc nhất vào huấn luyện.</li>",
+                g3Date: "Giai đoạn 3: Tháng 4 - 5", g3Title: "Tập Huấn Tăng Tốc", g3List: "<li>3 ngày khởi động kỹ năng phỏng vấn khách hàng thực tế (Lean Startup).</li><li>6 tuần hội thảo trực tuyến và giờ tư vấn chỉnh sửa mô hình kinh doanh (BMC).</li><li>Hội thảo tổng kết đúc kết dữ liệu và ra quyết định sống còn: GO hoặc NO-GO.</li>",
+                g4Date: "Giai đoạn 4: Tháng 6", g4Title: "Gọi Vốn & Demo Day", g4List: "<li>Thương lượng đàm phán cấp phép độc quyền IP với TTO để tách doanh nghiệp (Spin-off).</li><li>3 tuần tập thuyết trình chuyên sâu về dung lượng thị trường (TAM) và lộ trình hoàn vốn.</li><li>Tỏa sáng gọi vốn trước các VC/Thiên thần tại ngày hội TECHFEST Việt Nam.</li>",
+                titleAdvisors: "Hội Đồng Cố Vấn Chiến Lược",
+                adv1: "Cục trưởng Cục Phát triển thị trường và doanh nghiệp KH&CN",
+                adv2: "Chủ tịch Mạng lưới Nhà đầu tư Thiên thần Đông Nam Á",
+                adv3: "Phó Chủ tịch Câu lạc bộ Doanh nghiệp Dẫn đầu Việt Nam",
+                titleMentors: "Cùng mạng lưới 20+ Cố vấn thực chiến từ doanh nghiệp",
+                formTitle: "Sẵn sàng bứt phá từ <strong>phòng Lab ra thị trường?</strong>",
+                formDesc: "Để lại thông tin dự án của bạn, ban tổ chức Scale Quest sẽ liên hệ trực tiếp để tư vấn hồ sơ và hỗ trợ kết nối ghép đội nhóm hoàn chỉnh.",
+                phName: "Họ và tên của bạn *", phEmail: "Địa chỉ Email *", phProject: "Tên công nghệ / Dự án nghiên cứu *",
+                formBtn: "GỬI THÔNG TIN ĐĂNG KÝ", lblDirect: "Đơn vị chỉ đạo", lblExecute: "Đơn vị thực hiện",
+                footCopy: "© 2026 Scale Quest Programme | Bảo Mật Thương Mại (Commercial-in-Confidence)", footContact: "Mọi thắc mắc hoặc thông tin hợp tác xin vui lòng gửi về:"
+            },
+            en: {
+                menuAbout: "About Us", menuTeam: "Team Model", menuApp: "Application", menuTimeline: "Roadmap", menuAdvisors: "Advisors",
+                heroBadge: "DEEPTECH & COMMERCIAL ACCELERATION PROGRAMME 2026",
+                heroTitle: "Transforming innovative tech into<br><strong>viable commercial products</strong>",
+                heroDesc: "Bridging the gap between groundbreaking laboratory research and market reality. We partner with Vietnamese scientists and engineers to build high-revenue business models.",
+                heroCta: "Apply Now",
+                titlePillars: "Why Choose Scale Quest?",
+                p1Title: "Empowering Innovators",
+                p1Desc: "Equipping scientists, professors, and research engineers with critical Lean Startup tools to take ownership of commercializing their proprietary technologies.",
+                p2Title: "Market-Driven Strategy",
+                p2Desc: "Focusing heavily on applied sciences to directly solve industrial pain points, pivoting from pure academic research to market-backed revenue streams.",
+                p3Title: "Direct SME Integration",
+                p3Desc: "Providing active corporate matching with local SMEs to ensure smooth commercial integration of the lab's deeptech into manufacturing pipelines.",
+                p4Title: "Coworking Space Access",
+                p4Desc: "Free access to an infrastructure-rich, modern co-working space throughout the bootcamp. Ideal for team operations and direct investor interfacing.",
+                titleTeam: "The Trio Team Structure",
+                t1Title: "Principal Investigator", t1Desc: "Vietnamese scientists or professors holding the core intellectual property. Responsible for technical integrity and depth of research.",
+                t2Title: "Business Lead / EL", t2Desc: "Postgraduate students, MBAs, or local young entrepreneurs with sharp commercial acumen. Drives customer discovery and business modeling.",
+                t3Title: "Industry Mentor", t3Desc: "Senior corporate executives or seasoned startup founders in Vietnam. Provides strategic direction and unlocks ecosystem networks.",
+                titleAppTl: "Application & Selection Timeline",
+                s1Date: "Deadline: Feb 28, 2026", s1Title: "Applications Open", s1Desc: "Teams submit technology briefs targeting TRL 4+ along with co-founder profiles online.",
+                s2Date: "March 2026", s2Title: "Screening & Evaluation", s2Desc: "Our expert panel assesses commercial viability and shortlists applications for interviews.",
+                s3Date: "Mid-March 2026", s3Title: "Interviews & Speed-Matching", s3Desc: "Networking sessions to match scientific innovators (PIs) with business leads (BLs).",
+                s4Date: "Late March 2026", s4Title: "Cohort Announcement", s4Desc: "The final list of 8-12 integrated tech teams is officially announced to join the bootcamp.",
+                titleTimeline: "The 4-Stage Go-To-Market Roadmap",
+                g1Date: "Stage 1: Jan - Feb", g1Title: "Sourcing & Preparation", g1List: "<li>Establish PMO in partnership with University Technology Transfer Offices (TTO).</li><li>Draft foundational legal frameworks and early-equity MOUs.</li><li>Identify lab-scale deeptech assets hitting TRL 4+.</li>",
+                g2Date: "Stage 2: March", g2Title: "Matching & Cohort Selection", g2List: "<li>Screen and evaluate top 30-40 technological research entries.</li><li>Host Speed-matching networking events and a 48-hour team building challenge.</li><li>Finalize official cohort of 8-12 integrated commercial teams.</li>",
+                g3Date: "Stage 3: April - May", g3Title: "Scale Quest Bootcamps", g3List: "<li>3-day lean customer discovery immersion program.</li><li>6 weeks of rigorous workshops and structured Business Model Canvas (BMC) clinics.</li><li>Data-driven Go/No-Go milestone checkpoint review.</li>",
+                g4Date: "Stage 4: June", g4Title: "Fundraising & Demo Day", g4List: "<li>Negotiate exclusive IP licensing with TTOs for university spin-offs.</li><li>3 weeks of intensive pitch training covering TAM and investment payback.</li><li>Showcase and pitch live to regional VCs and Angel networks at TECHFEST Vietnam.</li>",
+                titleAdvisors: "Strategic Advisory Board",
+                adv1: "Director General of NATEC, Ministry of Science and Technology",
+                adv2: "Chairman of Business Angel Network Southeast Asia",
+                adv3: "Vice President of Leading Business Club (LBC) Vietnam",
+                titleMentors: "Backed by 20+ hands-on industry mentors",
+                formTitle: "Ready to scale your tech <strong>from Lab to Market?</strong>",
+                formDesc: "Submit your technology summary. The Scale Quest team will contact you for structured onboarding and strategic co-founder matching.",
+                phName: "Your Full Name *", phEmail: "Email Address *", phProject: "Technology / Research Title *",
+                formBtn: "SUBMIT APPLICATION", lblDirect: "Advisory & Directing Bodies", lblExecute: "Implementing Entities",
+                footCopy: "© 2026 Scale Quest Programme | Commercial-in-Confidence", footContact: "For inquiries and ecosystem partnerships, contact:"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            document.getElementById('langBtn').innerText = currentLang === 'vi' ? "VN | EN" : "EN | VN";
+            
+            const data = langData[currentLang];
+            
+            document.getElementById('menu-about').innerText = data.menuAbout;
+            document.getElementById('menu-team').innerText = data.menuTeam;
+            document.getElementById('menu-app').innerText = data.menuApp;
+            document.getElementById('menu-timeline').innerText = data.menuTimeline;
+            document.getElementById('menu-advisors').innerText = data.menuAdvisors;
+            
+            document.getElementById('hero-badge').innerText = data.heroBadge;
+            document.getElementById('hero-title').innerHTML = data.heroTitle;
+            document.getElementById('hero-desc').innerText = data.heroDesc;
+            document.getElementById('hero-cta').innerText = data.heroCta;
+            
+            document.getElementById('title-pillars').innerText = data.titlePillars;
+            document.getElementById('p1-title').innerText = data.p1Title;
+            document.getElementById('p1-desc').innerText = data.p1Desc;
+            document.getElementById('p2-title').innerText = data.p2Title;
+            document.getElementById('p2-desc').innerText = data.p2Desc;
+            document.getElementById('p3-title').innerText = data.p3Title;
+            document.getElementById('p3-desc').innerText = data.p3Desc;
+            document.getElementById('p4-title').innerText = data.p4Title;
+            document.getElementById('p4-desc').innerText = data.p4Desc;
+            
+            document.getElementById('title-team').innerText = data.titleTeam;
+            document.getElementById('t1-title').innerText = data.t1Title;
+            document.getElementById('t1-desc').innerText = data.t1Desc;
+            document.getElementById('t2-title').innerText = data.t2Title;
+            document.getElementById('t2-desc').innerText = data.t2Desc;
+            document.getElementById('t3-title').innerText = data.t3Title;
+            document.getElementById('t3-desc').innerText = data.t3Desc;
+
+            document.getElementById('title-app-tl').innerText = data.titleAppTl;
+            document.getElementById('s1-date').innerText = data.s1Date; document.getElementById('s1-title').innerText = data.s1Title; document.getElementById('s1-desc').innerText = data.s1Desc;
+            document.getElementById('s2-date').innerText = data.s2Date; document.getElementById('s2-title').innerText = data.s2Title; document.getElementById('s2-desc').innerText = data.s2Desc;
+            document.getElementById('s3-date').innerText = data.s3Date; document.getElementById('s3-title').innerText = data.s3Title; document.getElementById('s3-desc').innerText = data.s3Desc;
+            document.getElementById('s4-date').innerText = data.s4Date; document.getElementById('s4-title').innerText = data.s4Title; document.getElementById('s4-desc').innerText = data.s4Desc;
+            
+            document.getElementById('title-timeline').innerText = data.titleTimeline;
+            document.getElementById('g1-date').innerText = data.g1Date; document.getElementById('g1-title').innerText = data.g1Title; document.getElementById('g1-list').innerHTML = data.g1List;
+            document.getElementById('g2-date').innerText = data.g2Date; document.getElementById('g2-title').innerText = data.g2Title; document.getElementById('g2-list').innerHTML = data.g2List;
+            document.getElementById('g3-date').innerText = data.g3Date; document.getElementById('g3-title').innerText = data.g3Title; document.getElementById('g3-list').innerHTML = data.g3List;
+            document.getElementById('g4-date').innerText = data.g4Date; document.getElementById('g4-title').innerText = data.g4Title; document.getElementById('g4-list').innerHTML = data.g4List;
+            
+            document.getElementById('title-advisors').innerText = data.titleAdvisors;
+            document.getElementById('adv-1').innerText = data.adv1; document.getElementById('adv-2').innerText = data.adv2; document.getElementById('adv-3').innerText = data.adv3;
+            document.getElementById('title-mentors').innerText = data.titleMentors;
+            
+            document.getElementById('form-title').innerHTML = data.formTitle;
+            document.getElementById('form-desc').innerText = data.formDesc;
+            document.getElementById('form-btn').innerText = data.formBtn;
+            document.getElementById('ph-name').placeholder = data.phName;
+            document.getElementById('ph-email').placeholder = data.phEmail;
+            document.getElementById('ph-project').placeholder = data.phProject;
+            
+            document.getElementById('lbl-direct').innerText = data.lblDirect;
+            document.getElementById('lbl-execute').innerText = data.lblExecute;
+            document.getElementById('foot-copy').innerText = data.footCopy;
+            document.getElementById('foot-contact').innerText = data.footContact;
+        }
+    </script>
+</body>
+</html>
